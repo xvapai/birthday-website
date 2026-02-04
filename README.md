@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎂 Premium Birthday Experience
 
-## Getting Started
+A cinematic, emotionally resonant birthday website built with Next.js, Framer Motion, and Tailwind CSS.
 
-First, run the development server:
+![Birthday App Preview](https://images.unsplash.com/photo-1504196606672-aef5c9cefcce?w=1200&q=80) 
+*(Note: Replace this image with a screenshot of your app)*
+
+## 🌟 Features
+
+- **Cinematic Hero**: Fullscreen parallax with floating particles.
+- **Scroll-Driven Story**: "Love Letter" section that reveals text as you scroll.
+- **Memory Gallery**: Glass-morphism grid with lightbox viewing.
+- **Countdown**: Neon-style timer.
+- **Surprise Modal**: A hidden gift interaction.
+- **Audio Player**: Background music support.
+
+## 🚀 Getting Started
+
+### 1. Installation
+
+```bash
+npm install
+```
+
+### 2. Add Content
+
+- **Photos**: Place your memories in `public/images` or update urls in `components/ui/Gallery.tsx`.
+- **Music**: Add a `background.mp3` file to `public/music/` for the audio player.
+- **Text**: Customize the message in `components/ui/LoveLetter.tsx` and `app/page.tsx`.
+
+### 3. Run Locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📦 Deployment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### GitHub Pages / Vercel (Recommended)
+Push to GitHub and connect to Vercel for zero-config deployment.
 
-## Learn More
+### AWS EC2
+1. **Launch Instance**: Ubuntu 22.04 LTS.
+2. **Install Node.js & PM2**:
+   ```bash
+   curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+   sudo apt-get install -y nodejs
+   sudo npm install -g pm2
+   ```
+3. **Clone & Build**:
+   ```bash
+   git clone <your-repo-url>
+   cd birthday-site
+   npm install
+   npm run build
+   ```
+4. **Start**:
+   ```bash
+   pm2 start npm --name "birthday-app" -- start
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+## 🎨 Customization
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Colors**: Edit CSS variables in `app/globals.css`.
+- **Animation**: Tweaks available in `app/globals.css` (Tailwind v4 theme).
+- **Date**: Update countdown target in `app/page.tsx` (`<Countdown targetDate="..." />`).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+*Crafted with 💙*
